@@ -254,12 +254,11 @@
 
 <script>
     // ==========================================
-    // SOZLAMALAR: TOKEN VA ADMIN ID NI KIRITING
+    // TO'G'RILANGAN SOZLAMALAR
     // ==========================================
-    const BOT_TOKEN = "BU_YERGA_BOT_TOKENINGIZNI_QO'YING";
-    const ADMIN_ID = "BU_YERGA_TELEGRAM_ID_RAQAMINGIZNI_QO'YING";
+    const BOT_TOKEN = "9248868883:AAG2BaKLIc4uOTTOGHaIG0ZuwB5-GCfG_nI";
+    const ADMIN_ID = "6212602684"; // O'zingizning Telegram ID raqamingiz
 
-    // Tarjimalar bazasi (UZ, RU, EN)
     const translations = {
         uz: {
             subtitle: "Online dasturlash akademiyasiga ro'yxatdan o'tish. Shaxsiy ustoz va sovg'alar sizni kutmoqda!",
@@ -270,7 +269,7 @@
             submit: "Ro'yxatdan o'tish 🚀",
             footer: "Ma'lumotlaringiz maxfiy saqlanadi va administratorga yuboriladi.",
             successTitle: "Arizangiz qabul qilindi!",
-            successDesc: "Ma'lumotlaringiz CodePro administratoriga yuborildi. Tez orada tanlagan tilingizda siz bilan bog'lanamiz!",
+            successDesc: "Ma'lumotlaringiz CodePro administratoriga yuborildi. Tez orada tanlagan tilingizga ko'ra siz bilan bog'lanamiz!",
             retry: "Yangi ariza",
             sending: "Yuborilmoqda..."
         },
@@ -283,7 +282,7 @@
             submit: "Зарегистрироваться 🚀",
             footer: "Ваши данные конфиденциальны и будут отправлены администратору.",
             successTitle: "Заявка принята!",
-            successDesc: "Ваши данные отправлены администратору CodePro. Скоро мы свяжемся с вами на выбранном языке!",
+            successDesc: "Ваши данные отправлены администратору CodePro. Скоро мы свяжемся с вами!",
             retry: "Новая заявка",
             sending: "Отправка..."
         },
@@ -296,7 +295,7 @@
             submit: "Register Now 🚀",
             footer: "Your data is confidential and will be sent to the administrator.",
             successTitle: "Application Accepted!",
-            successDesc: "Your details have been sent to the CodePro admin. We will contact you shortly in your chosen language!",
+            successDesc: "Your details have been sent to the CodePro admin. We will contact you shortly!",
             retry: "New Application",
             sending: "Sending..."
         }
@@ -322,7 +321,6 @@
         document.getElementById('t-retry').innerText = t.retry;
     }
 
-    // Telegramga yuborish
     document.getElementById('regForm').addEventListener('submit', async function(e) {
         e.preventDefault();
         
@@ -361,7 +359,7 @@
                 document.getElementById('formSection').style.display = 'none';
                 document.getElementById('successSection').style.display = 'block';
             } else {
-                alert("Xatolik! Token va Admin ID to'g'riligini tekshiring.");
+                alert("Xatolik! Token yoki Admin ID noto'g'ri.");
                 btn.disabled = false;
                 btn.innerText = translations[currentLang].submit;
             }
